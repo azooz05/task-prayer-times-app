@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مواقيت الصلاة</title>
+    <link rel="stylesheet" href="assets/style.css" />
+</head>
+
+<body>
+    <main class="app-container">
+        <!-- الهيدر -->
+        <header class="app-header">
+            <h1>مواقيت الصلاة</h1>
+            <p>أدخل اسم المدينة والدولة لعرض أوقات الصلاة والتاريخ </p>
+        </header>
+
+        <!-- نموذج البحث -->
+        <form id="prayer-form" class="search-form">
+            <div class="input-group">
+                <label for="city-input">المدينة</label>
+                <input type="text" id="city-input" placeholder="مثال: Homs أو حمص" required />
+            </div>
+
+            <div class="input-group">
+                <label for="country-input">الدولة</label>
+                <input type="text" id="country-input" placeholder="مثال: Syria أو سوريا" required />
+            </div>
+
+            <button type="submit" id="search-btn" class="btn-primary">
+                عرض المواقيت
+            </button>
+        </form>
+
+        <!-- حالة التحميل (Loading) -->
+        <div id="loading-state" class="state-box hidden">
+            <div class="spinner"></div>
+            <p>جاري جلب مواقيت الصلاة...</p>
+        </div>
+
+        <!-- حالة الخطأ أو عدم وجود نتائج (Error / Empty) -->
+        <div id="error-state" class="state-box error-box hidden">
+            <p id="error-message">تعذر العثور على المدينة، تأكد من الاسم وحاول مرة أخرى.</p>
+            <button type="reset" id="retry-btn" class="btn-secondary">إعادة المحاولة</button>
+        </div>
+
+        <!-- حالة النجاح وعرض النتائج (Success) -->
+        <section id="result-container" class="results-section visiable">
+            <!-- بطاقة معلومات المدينة والتاريخ -->
+            <div class="info-card">
+                <div class="location-header">
+                    <h2 id="location-name">حمص، سوريا</h2>
+                    <span id="timezone-info" class="badge">Asia/Damascus</span>
+                </div>
+
+                <div class="dates-row">
+                    <div class="date-item">
+                        <span class="date-label">التاريخ الهجري</span>
+                        <strong id="hijri-date">DD - MM - YYYY هـ</strong>
+                    </div>
+                    <div class="date-item">
+                        <span class="date-label">التاريخ الميلادي</span>
+                        <strong id="gregorian-date">DD-MM-YYYY مـ</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة مواقيت الصلاة -->
+            <div class="prayers-grid">
+                <div class="prayer-info">
+                    <span class="time-now">الوقت الحالي: <p id="current-period"> </p></span>
+                    <span class="time-next">الوقت التالي: <p id="next-prayer"> </p></span>
+                </div>
+                <div class="prayer-card">
+                    <span class="prayer-name">الفجر</span>
+                    <span id="time-fajr" class="prayer-time">00:00</span>
+                </div>
+
+                <div class="prayer-card secondary-card">
+                    <span class="prayer-name">الشروق</span>
+                    <span id="time-sunrise" class="prayer-time">00:00</span>
+                </div>
+
+                <div class="prayer-card">
+                    <span class="prayer-name">الظهر</span>
+                    <span id="time-dhuhr" class="prayer-time">00:00</span>
+                </div>
+
+                <div class="prayer-card">
+                    <span class="prayer-name">العصر</span>
+                    <span id="time-asr" class="prayer-time">00:00</span>
+                </div>
+
+                <div class="prayer-card">
+                    <span class="prayer-name">المغرب</span>
+                    <span id="time-maghrib" class="prayer-time">00:00</span>
+                </div>
+
+                <div class="prayer-card">
+                    <span class="prayer-name">العشاء</span>
+                    <span id="time-isha" class="prayer-time">00:00</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
